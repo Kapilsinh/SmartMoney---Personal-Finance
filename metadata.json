@@ -1,0 +1,6 @@
+{
+  "name": "SmartMoney – Personal Budget & Investment Tracker",
+  "description": "Mobile-first personal finance, bank SMS transaction tracking, mutual fund screenshot OCR, loan EMI amortization, budgeting, and wealth management platform for India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

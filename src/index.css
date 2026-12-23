@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Expressive Aesthetics Theme — Dual Light / Dark Design System
+   Display: Bricolage Grotesque · Body: DM Sans · Numerals: JetBrains Mono
+   ========================================================================== */
+
+:root {
+  --app-bg: #f5f3fa;
+  --app-surface: rgba(255, 255, 255, 0.88);
+  --app-surface-strong: #ffffff;
+  --app-surface-glass: rgba(255, 255, 255, 0.72);
+  --app-ink: #141226;
+  --app-ink-muted: #5b5873;
+  --app-border: rgba(79, 70, 229, 0.11);
+  --app-border-glass: rgba(255, 255, 255, 0.86);
+  --app-obsidian: #18142e;
+  --app-accent: #4f46e5;
+  --app-accent-soft: rgba(79, 70, 229, 0.12);
+  --app-coral: #ff6b6b;
+  --app-sun: #facc15;
+  --app-mint: #10b981;
+  --app-hatch-line: #4f46e5;
+  --app-hatch-bg: rgba(99, 102, 241, 0.1);
+  --app-shadow: 0 22px 48px -26px rgba(55, 48, 128, 0.22);
+  --app-shadow-soft: 0 12px 30px -20px rgba(55, 48, 128, 0.16);
+  --app-shadow-hover: 0 20px 40px -22px rgba(79, 70, 229, 0.24);
+  --app-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark {
+  --app-bg: #0c0a18;
+  --app-surface: rgba(21, 18, 38, 0.84);
+  --app-surface-strong: #17142a;
+  --app-surface-glass: rgba(25, 21, 46, 0.72);
+  --app-ink: #f5f3ff;
+  --app-ink-muted: #a5a0c4;
+  --app-border: rgba(167, 139, 250, 0.14);
+  --app-border-glass: rgba(255, 255, 255, 0.12);
+  --app-obsidian: #f5f3ff;
+  --app-accent: #818cf8;
+  --app-accent-soft: rgba(129, 140, 248, 0.18);
+  --app-coral: #fb7185;
+  --app-sun: #fde047;
+  --app-mint: #34d399;
+  --app-hatch-line: #a5b4fc;
+  --app-hatch-bg: rgba(99, 102, 241, 0.22);
+  --app-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.7);
+  --app-shadow-soft: 0 12px 32px -18px rgba(0, 0, 0, 0.56);
+  --app-shadow-hover: 0 22px 46px -20px rgba(99, 102, 241, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--app-bg);
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--app-ink);
+    background-color: var(--app-bg);
+    background-image:
+      radial-gradient(ellipse 68% 48% at 10% 4%, rgba(165, 214, 255, 0.58) 0%, transparent 62%),
+      radial-gradient(ellipse 56% 44% at 92% 8%, rgba(216, 194, 255, 0.52) 0%, transparent 58%),
+      radial-gradient(ellipse 52% 40% at 82% 86%, rgba(255, 210, 196, 0.44) 0%, transparent 62%),
+      radial-gradient(ellipse 46% 38% at 16% 88%, rgba(182, 244, 224, 0.42) 0%, transparent 60%),
+      linear-gradient(180deg, #f3f1fb 0%, #f8f6fc 50%, #f4f5fb 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(ellipse 68% 48% at 12% 2%, rgba(79, 70, 229, 0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 54% 44% at 90% 10%, rgba(192, 84, 178, 0.22) 0%, transparent 58%),
+      radial-gradient(ellipse 50% 42% at 82% 88%, rgba(14, 165, 233, 0.16) 0%, transparent 60%),
+      radial-gradient(ellipse 42% 36% at 14% 86%, rgba(16, 185, 129, 0.12) 0%, transparent 58%),
+      linear-gradient(180deg, #0b0918 0%, #100d21 52%, #090814 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  .font-dot {
+    font-family: 'Bricolage Grotesque', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button {
+    transition: transform 160ms var(--app-spring), background-color 160ms ease,
+      border-color 160ms ease, color 160ms ease, box-shadow 180ms var(--app-spring),
+      opacity 150ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-shell-bg {
+  background-color: transparent;
+}
+
+/* Signature frosted glass sidebar & header */
+aside {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(248, 246, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border-color: var(--app-border-glass);
+  box-shadow: 12px 0 36px -28px rgba(55, 48, 128, 0.24);
+}
+
+html.dark aside {
+  background: linear-gradient(
+    180deg,
+    rgba(19, 15, 36, 0.84) 0%,
+    rgba(13, 11, 26, 0.82) 100%
+  );
+  border-color: var(--app-border);
+  box-shadow: 12px 0 40px -24px rgba(0, 0, 0, 0.65);
+}
+
+header {
+  background-color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+html.dark header {
+  background-color: rgba(15, 12, 29, 0.72);
+  border-color: var(--app-border);
+}
+
+/* Sculptural expressive cards */
+main section,
+.nd-card {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  border-style: solid;
+  border-radius: 28px;
+  box-shadow: var(--app-shadow-soft);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  transition: transform 200ms var(--app-spring), box-shadow 220ms var(--app-spring),
+    border-color 180ms ease;
+}
+
+.nd-card:hover {
+  border-color: rgba(79, 70, 229, 0.22);
+  box-shadow: var(--app-shadow-hover);
+}
+
+html.dark .nd-card:hover {
+  border-color: rgba(165, 180, 252, 0.26);
+}
+
+/* Prismatic iridescent hero card — Expressive Aesthetics focal anchor */
+.sky-hero-card,
+.nd-hero-surface {
+  background:
+    radial-gradient(circle at 88% 82%, rgba(255, 158, 187, 0.48), transparent 50%),
+    radial-gradient(circle at 68% 12%, rgba(167, 139, 250, 0.42), transparent 54%),
+    radial-gradient(circle at 14% 22%, rgba(125, 211, 252, 0.45), transparent 55%),
+    radial-gradient(circle at 46% 96%, rgba(167, 243, 208, 0.34), transparent 52%),
+    rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 32px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 52px -28px rgba(79, 70, 229, 0.28);
+}
+
+html.dark .sky-hero-card,
+html.dark .nd-hero-surface {
+  background:
+    radial-gradient(circle at 88% 84%, rgba(236, 72, 153, 0.26), transparent 50%),
+    radial-gradient(circle at 68% 10%, rgba(99, 102, 241, 0.34), transparent 56%),
+    radial-gradient(circle at 14% 24%, rgba(14, 165, 233, 0.24), transparent 55%),
+    radial-gradient(circle at 44% 95%, rgba(16, 185, 129, 0.16), transparent 52%),
+    rgba(22, 18, 42, 0.82);
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 56px -24px rgba(0, 0, 0, 0.68);
+}
+
+/* Accent frosted surface for modals & highlighted panels */
+.sky-accent-surface {
+  background:
+    radial-gradient(circle at 90% 88%, rgba(244, 114, 182, 0.24), transparent 58%),
+    radial-gradient(circle at 14% 14%, rgba(129, 140, 248, 0.24), transparent 60%),
+    rgba(255, 255, 255, 0.94);
+}
+
+html.dark .sky-accent-surface {
+  background:
+    radial-gradient(circle at 90% 88%, rgba(217, 70, 239, 0.16), transparent 58%),
+    radial-gradient(circle at 14% 14%, rgba(99, 102, 241, 0.22), transparent 60%),
+    rgba(23, 19, 44, 0.94);
+}
+
+/* Active navigation pill — deep indigo-obsidian gradient */
+.nd-nav-active {
+  background: linear-gradient(135deg, #1b1538 0%, #312e81 100%);
+  color: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.55);
+}
+
+html.dark .nd-nav-active {
+  background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100%);
+  color: #18142e;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px -12px rgba(165, 180, 252, 0.48);
+}
+
+/* Expressive diagonal-hatched bar fill */
+.hatched-bar {
+  background-color: var(--app-hatch-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--app-hatch-line),
+    var(--app-hatch-line) 1.75px,
+    transparent 1.75px,
+    transparent 6px
+  );
+  border-top: 2px solid var(--app-accent);
+  border-bottom: 2px solid var(--app-accent);
+}
+
+html.dark .hatched-bar {
+  border-top-color: #c7d2fe;
+  border-bottom-color: #c7d2fe;
+}
+
+/* Tactile rounded form controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 15px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(79, 70, 229, 0.58);
+  outline-offset: 2px;
+}
+
+html.dark input:focus-visible,
+html.dark select:focus-visible,
+html.dark textarea:focus-visible,
+html.dark button:focus-visible {
+  outline-color: rgba(253, 224, 71, 0.8);
+}
+
+/* Expressive sun accent utility */
+.accent-sun {
+  background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+  color: #18142e;
+}
+
+.nd-signal-text {
+  color: #312e81;
+}
+
+html.dark .nd-signal-text {
+  color: #fde047;
+}
+
+/* Refined custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.4);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(165, 180, 252, 0.22);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 180, 252, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
